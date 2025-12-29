@@ -46,4 +46,5 @@ group :opf_plugins do
   gem 'budgets',                               path: 'modules/budgets'
 
   gem 'openproject-bim',                       path: 'modules/bim'
+  gem 'openproject-ai_core',                   path: 'modules/ai_core', require: 'ai_core'
 end

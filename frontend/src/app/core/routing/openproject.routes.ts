@@ -57,7 +57,7 @@ import {
   redirectToMobileAlternative,
 } from 'core-app/shared/helpers/routing/mobile-guard.helper';
 
-export const OPENPROJECT_ROUTES:Ng2StateDeclaration[] = [
+export const OPENPROJECT_ROUTES: Ng2StateDeclaration[] = [
   {
     name: 'new_project.**',
     url: '/projects/new',
@@ -142,6 +142,12 @@ export const OPENPROJECT_ROUTES:Ng2StateDeclaration[] = [
     url: '/copy',
     loadChildren: () => import('../../features/projects/openproject-projects.module').then((m) => m.OpenprojectProjectsModule),
   },
+  {
+    name: 'ai_core.**',
+    parent: 'optional_project',
+    url: '/ai',
+    loadChildren: () => import('../../features/ai-core/ai-core.module').then((m) => m.AiCoreModule),
+  },
   ...MY_ACCOUNT_LAZY_ROUTES,
   ...IAN_LAZY_ROUTES,
 ];
@@ -152,10 +158,10 @@ export const OPENPROJECT_ROUTES:Ng2StateDeclaration[] = [
  * @param className
  * @param action
  */
-export function bodyClass(className:string[]|string|null|undefined, action:'add'|'remove' = 'add') {
+export function bodyClass(className: string[] | string | null | undefined, action: 'add' | 'remove' = 'add') {
   if (className) {
     if (Array.isArray(className)) {
-      className.forEach((cssClass:string) => {
+      className.forEach((cssClass: string) => {
         document.body.classList[action](cssClass);
       });
     } else {
@@ -164,7 +170,7 @@ export function bodyClass(className:string[]|string|null|undefined, action:'add'
   }
 }
 
-export function updateMenuItem(menuItemClass:string|undefined, action:'add'|'remove' = 'add') {
+export function updateMenuItem(menuItemClass: string | undefined, action: 'add' | 'remove' = 'add') {
   if (!menuItemClass) {
     return;
   }
@@ -187,7 +193,7 @@ export function updateMenuItem(menuItemClass:string|undefined, action:'add'|'rem
   menuItem.setAttribute('title', menuItemTitle);
 }
 
-export function uiRouterConfiguration(uiRouter:UIRouter, injector:Injector, module:StatesModule) {
+export function uiRouterConfiguration(uiRouter: UIRouter, injector: Injector, module: StatesModule) {
   // Allow optional trailing slashes
   uiRouter.urlService.config.strictMode(false);
 
@@ -200,19 +206,19 @@ export function uiRouterConfiguration(uiRouter:UIRouter, injector:Injector, modu
       decode: decodeURIComponent,
       raw: true,
       dynamic: true,
-      is: (val:unknown) => typeof (val) === 'string',
-      equals: (a:any, b:any) => _.isEqual(a, b),
+      is: (val: unknown) => typeof (val) === 'string',
+      equals: (a: any, b: any) => _.isEqual(a, b),
     },
   );
 }
 
-export function initializeUiRouterListeners(injector:Injector) {
-  const $transitions:TransitionService = injector.get(TransitionService);
+export function initializeUiRouterListeners(injector: Injector) {
+  const $transitions: TransitionService = injector.get(TransitionService);
   const stateService = injector.get(StateService);
-  const toastService:ToastService = injector.get(ToastService);
-  const currentProject:CurrentProjectService = injector.get(CurrentProjectService);
-  const firstRoute:FirstRouteService = injector.get(FirstRouteService);
-  const backRoutingService:BackRoutingService = injector.get(BackRoutingService);
+  const toastService: ToastService = injector.get(ToastService);
+  const currentProject: CurrentProjectService = injector.get(CurrentProjectService);
+  const firstRoute: FirstRouteService = injector.get(FirstRouteService);
+  const backRoutingService: BackRoutingService = injector.get(BackRoutingService);
 
   // Check whether we are running within our complete app, or only within some other bootstrapped
   // component
@@ -236,7 +242,7 @@ export function initializeUiRouterListeners(injector:Injector) {
   // but since AOT doesn't allow anonymous functions, we can't re-use them now.
   // The transition will only return the target state on `transition.to()`,
   // however the second parameter has the currently (e.g., parent) entering state chain.
-  $transitions.onEnter({}, (transition:Transition, state:StateDeclaration) => {
+  $transitions.onEnter({}, (transition: Transition, state: StateDeclaration) => {
     // Add body class when entering this state
     bodyClass(_.get(state, 'data.bodyClasses'), 'add');
     if (transition.from().data && _.get(state, 'data.menuItem') !== transition.from().data.menuItem) {
@@ -247,7 +253,7 @@ export function initializeUiRouterListeners(injector:Injector) {
     window.scrollTo(0, 0);
   });
 
-  $transitions.onExit({}, (transition:Transition, state:StateDeclaration) => {
+  $transitions.onExit({}, (transition: Transition, state: StateDeclaration) => {
     // Remove body class when leaving this state
     bodyClass(_.get(state, 'data.bodyClasses'), 'remove');
     if (transition.to().data && _.get(state, 'data.menuItem') !== transition.to().data.menuItem) {
@@ -255,7 +261,7 @@ export function initializeUiRouterListeners(injector:Injector) {
     }
   });
 
-  $transitions.onStart({}, (transition:Transition) => {
+  $transitions.onStart({}, (transition: Transition) => {
     const $state = transition.router.stateService;
     const toParams = transition.params('to');
     const toState = transition.to();
@@ -271,10 +277,10 @@ export function initializeUiRouterListeners(injector:Injector) {
     backRoutingService.sync(transition);
 
     // Reset profiler, if we're actually profiling
-    const profiler:{ pageTransition:() => void }|undefined = window.MiniProfiler;
+    const profiler: { pageTransition: () => void } | undefined = window.MiniProfiler;
     profiler?.pageTransition();
 
-    const toStateObject:StateObject|undefined = toState.$$state && toState.$$state();
+    const toStateObject: StateObject | undefined = toState.$$state && toState.$$state();
     const hasProjectRoutes = toStateObject?.includes?.root;
     const projectIdentifier = toParams.projectPath as string || currentProject.identifier;
     if (hasProjectRoutes && !toParams.projects && projectIdentifier) {

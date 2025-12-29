@@ -123,7 +123,7 @@ class Setting < ApplicationRecord
     class_eval src, __FILE__, __LINE__
   end
 
-  @@available_settings = YAML::load(File.open(Rails.root.join('config/settings.yml')))
+  @@available_settings = YAML.safe_load(File.open(Rails.root.join('config/settings.yml')), aliases: true, permitted_classes: [Symbol])
 
   # Defines getter and setter for each setting
   # Then setting values can be read using: Setting.some_setting_name
@@ -314,7 +314,7 @@ class Setting < ApplicationRecord
     default = @@available_settings[name]
 
     if default['serialized'] && v.is_a?(String)
-      YAML::load(v)
+      YAML.safe_load(v, permitted_classes: [ActiveSupport::HashWithIndifferentAccess, Symbol])
     elsif v.present?
       read_formatted_setting v, default["format"]
     else

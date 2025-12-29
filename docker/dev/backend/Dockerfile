@@ -1,4 +1,4 @@
-FROM ruby:2.7.4-buster as develop
+FROM ruby:3.1-bullseye as develop
 MAINTAINER operations@openproject.com
 
 ARG DEV_UID=1000

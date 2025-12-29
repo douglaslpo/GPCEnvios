@@ -42,6 +42,7 @@ OpenProject::Application.routes.draw do
   # Override the default `all` checks route to return the full check
   get '/health_checks/all' => 'ok_computer/ok_computer#show', check: 'full'
   mount OkComputer::Engine, at: "/health_checks"
+  mount AiCore::Engine => "/ai_core"
 
   get "/api/docs" => 'api_docs#index'
 
@@ -71,12 +72,12 @@ OpenProject::Application.routes.draw do
 
   # In case assets are actually delivered by a node server (e.g. in test env)
   # forward requests to the proxy
-  if FrontendAssetHelper.assets_proxied?
-    match '/assets/frontend/*appendix',
-          to: redirect(FrontendAssetHelper.cli_proxy + "/assets/frontend/%{appendix}", status: 307),
-          format: false,
-          via: :all
-  end
+  # if FrontendAssetHelper.assets_proxied?
+  #   match '/assets/frontend/*appendix',
+  #         to: redirect(FrontendAssetHelper.cli_proxy + "/assets/frontend/%{appendix}", status: 307),
+  #         format: false,
+  #         via: :all
+  # end
 
   scope controller: 'account' do
     get '/account/force_password_change', action: 'force_password_change'

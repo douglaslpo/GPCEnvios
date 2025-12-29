@@ -1,4 +1,4 @@
-FROM node:14.17
+FROM node:14-bullseye
 MAINTAINER operations@openproject.com
 
 ARG DEV_UID=1000
@@ -8,7 +8,7 @@ ENV USER=node
 
 RUN apt-get update && apt-get install -y chromium
 
-RUN npm i -g npm
+
 
 RUN groupadd $USER || true
 RUN groupmod -g $DEV_GID $USER || true

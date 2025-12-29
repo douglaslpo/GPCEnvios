@@ -1,0 +1,90 @@
+<div class="task-suggestions-container">
+  <div class="task-suggestions-header">
+  <h2>
+    <i class="icon-add"></i>
+    Sugestões de Tarefas
+  </h2>
+    <button 
+      (click)="loadSuggestions(false)" 
+      [disabled]="loading"
+      class="refresh-button"
+      title="Atualizar sugestões">
+      <i class="icon-reload"></i>
+      Atualizar
+    </button>
+  </div>
+
+  <!-- Loading Indicator -->
+  <div #loadingIndicator data-indicator-name="task-suggestions" class="loading-indicator--location"></div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading && !result" class="loading-state">
+    <div class="spinner"></div>
+    <p>Gerando sugestões inteligentes...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-state">
+    <div class="error-icon">⚠️</div>
+    <p class="error-message">{{ error }}</p>
+    <button (click)="retry()" class="retry-button">
+      <i class="icon-reload"></i>
+      Tentar Novamente
+    </button>
+  </div>
+
+  <!-- Results -->
+  <div *ngIf="result && !loading" class="suggestions-content">
+    <!-- Summary -->
+    <div class="summary-section" *ngIf="result.summary">
+      <div class="summary-card">
+        <i class="icon-info"></i>
+      <p><strong>Resumo:</strong> {{ result.summary }}</p>
+      </div>
+    </div>
+
+    <!-- Suggestions List -->
+    <div class="suggestions-list" *ngIf="result.suggestions && result.suggestions.length > 0">
+      <div *ngFor="let suggestion of result.suggestions" class="suggestion-card" [ngClass]="'priority-' + suggestion.priority">
+        <div class="suggestion-header">
+          <h3>{{ suggestion.subject }}</h3>
+          <span class="priority-badge" [ngClass]="'badge-' + suggestion.priority">
+            {{ getPriorityLabel(suggestion.priority) }}
+          </span>
+        </div>
+        
+        <p class="suggestion-description">{{ suggestion.description }}</p>
+        
+        <div class="suggestion-details">
+          <span class="estimated-hours" *ngIf="suggestion.estimated_hours > 0">
+            <i class="icon-time"></i>
+            {{ suggestion.estimated_hours }}h estimadas
+          </span>
+          <span class="reason">
+            <i class="icon-info"></i>
+            {{ suggestion.reason }}
+          </span>
+        </div>
+        
+        <div class="suggestion-actions">
+          <button 
+            (click)="createTask(suggestion)" 
+            [disabled]="creatingTask"
+            class="create-button"
+            [ngClass]="'btn-' + suggestion.priority">
+            <i class="icon-add" *ngIf="!creatingTask"></i>
+            <span *ngIf="creatingTask">Criando...</span>
+            <span *ngIf="!creatingTask">Criar Tarefa</span>
+        </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!result.suggestions || result.suggestions.length === 0" class="empty-state">
+      <i class="icon-info"></i>
+      <p>Nenhuma sugestão disponível no momento.</p>
+    </div>
+  </div>
+</div>
+

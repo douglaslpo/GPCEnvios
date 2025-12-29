@@ -117,3 +117,8 @@ structure.sql
 
 # Local development direnv file
 /.envrc
+
+# Local ignores
+vendor/bundle/
+*.log
+*.txt

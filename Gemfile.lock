@@ -36,6 +36,13 @@ GIT
       rubyzip
 
 PATH
+  remote: modules/ai_core
+  specs:
+    openproject-ai_core (1.0.0)
+      httpx
+      rails (>= 6.1)
+
+PATH
   remote: modules/auth_plugins
   specs:
     openproject-auth_plugins (1.0.0)
@@ -132,7 +139,7 @@ PATH
   specs:
     openproject-openid_connect (1.0.0)
       lobby_boy (~> 0.1.3)
-      omniauth-openid_connect-providers (~> 0.1)
+      omniauth-openid_connect-providers (>= 0.1)
       openproject-auth_plugins
 
 PATH
@@ -485,7 +492,6 @@ GEM
     faraday-rack (1.0.0)
     fastimage (2.2.5)
     ffi (1.15.4)
-    flamegraph (0.9.5)
     fog-aws (3.12.0)
       fog-core (~> 2.1)
       fog-json (~> 1.1)
@@ -539,11 +545,14 @@ GEM
       activesupport (>= 2)
       nokogiri (>= 1.4)
     htmldiff (0.0.1)
+    http-2 (1.1.1)
     http-accept (1.7.0)
     http-cookie (1.0.4)
       domain_name (~> 0.5)
     http_parser.rb (0.6.0)
     httpclient (2.8.3)
+    httpx (1.7.0)
+      http-2 (>= 1.0.0)
     i18n (1.8.11)
       concurrent-ruby (~> 1.0)
     i18n-js (3.9.0)
@@ -625,6 +634,10 @@ GEM
       mustermann (>= 1.0.0)
     nap (1.1.0)
     net-ldap (0.17.0)
+    net-protocol (0.2.2)
+      timeout
+    net-smtp (0.5.1)
+      net-protocol
     netrc (0.11.0)
     nio4r (2.5.8)
     no_proxy_fix (0.1.2)
@@ -717,8 +730,6 @@ GEM
       rack (>= 1.0, < 3)
     rack-cors (1.1.1)
       rack (>= 2.0.0)
-    rack-mini-profiler (2.3.3)
-      rack (>= 1.2.0)
     rack-oauth2 (1.19.0)
       activesupport
       attr_required
@@ -844,7 +855,6 @@ GEM
       i18n
       iso8601
     ruby-ole (1.2.12.2)
-    ruby-prof (1.4.3)
     ruby-progressbar (1.11.0)
     ruby-rc4 (0.1.5)
     ruby-saml (1.13.0)
@@ -904,7 +914,6 @@ GEM
       activesupport (>= 4.0)
       sprockets (>= 3.0.0)
     ssrf_filter (1.0.7)
-    stackprof (0.2.17)
     stringex (2.8.5)
     structured_warnings (0.4.0)
     svg-graph (2.2.1)
@@ -922,6 +931,7 @@ GEM
     thor (1.1.0)
     tilt (2.0.10)
     timecop (0.9.4)
+    timeout (0.6.0)
     ttfunk (1.7.0)
     typed_dag (2.0.2)
       rails (>= 5.0.4)
@@ -1014,7 +1024,6 @@ DEPENDENCIES
   factory_bot (~> 6.2.0)
   factory_bot_rails (~> 6.2.0)
   faker
-  flamegraph
   fog-aws
   friendly_id (~> 5.4.0)
   fuubar (~> 2.5.0)
@@ -1038,6 +1047,7 @@ DEPENDENCIES
   multi_json (~> 1.15.0)
   my_page!
   net-ldap (~> 0.17.0)
+  net-smtp
   nokogiri (~> 1.12.5)
   oj (~> 3.13.0)
   okcomputer (~> 1.18.1)
@@ -1045,6 +1055,7 @@ DEPENDENCIES
   omniauth-openid-connect!
   omniauth-openid_connect-providers!
   omniauth-saml (~> 1.10.1)
+  openproject-ai_core!
   openproject-auth_plugins!
   openproject-auth_saml!
   openproject-avatars!
@@ -1081,7 +1092,6 @@ DEPENDENCIES
   puma-plugin-statsd (~> 2.0)
   rack-attack (~> 6.5.0)
   rack-cors (~> 1.1.1)
-  rack-mini-profiler
   rack-protection (~> 2.1.0)
   rack-test (~> 1.1.0)
   rack-timeout (~> 0.6.0)
@@ -1104,7 +1114,6 @@ DEPENDENCIES
   rubocop-rails
   rubocop-rspec
   ruby-duration (~> 3.2.0)
-  ruby-prof
   ruby-progressbar (~> 1.11.0)
   rubytree (~> 1.0.0)
   sanitize (~> 6.0.0)
@@ -1120,7 +1129,6 @@ DEPENDENCIES
   spring
   spring-commands-rspec
   sprockets (~> 3.7.0)
-  stackprof
   stringex (~> 2.8.5)
   structured_warnings (~> 0.4.0)
   svg-graph (~> 2.2.0)
@@ -1138,7 +1146,7 @@ DEPENDENCIES
   with_advisory_lock (~> 4.6.0)
 
 RUBY VERSION
-   ruby 2.7.4p191
+   ruby 3.1.2p20
 
 BUNDLED WITH
-   2.1.4
+   2.3.7

@@ -12,7 +12,10 @@ module CellsHelper
     render render_options.merge(text: rendered)
   end
 
-  def rails_cell(name, model, **args)
+  def rails_cell(name, model, options = {}, **args)
+    if options.present?
+      args.merge!(options)
+    end
     args[:context] = {
       controller: try(:controller),
       action_view: self

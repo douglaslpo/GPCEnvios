@@ -34,7 +34,16 @@ module OpenProject::Patches::DeclarativeOption
 
     # Override Declarative::Option to avoid ruby 2.7.1 warnings about using the last argument as keyword parameter.
     def lambda_for_proc(value, options)
-      return ->(context, **args) { context.instance_exec(**args, &value) } if options[:instance_exec]
+      return ->(context, *args, **kwargs) do
+        if args.last.is_a?(Hash) && kwargs.empty?
+          kwargs = args.pop
+        end
+        if args.empty?
+           context.instance_exec(**kwargs, &value)
+        else
+           context.instance_exec(*args, **kwargs, &value)
+        end
+      end if options[:instance_exec]
 
       value
     end

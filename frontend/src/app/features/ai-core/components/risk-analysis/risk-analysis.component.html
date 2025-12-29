@@ -1,0 +1,91 @@
+<div class="risk-analysis-container">
+  <div class="risk-analysis-header">
+    <h2>
+      <i class="icon-warning"></i>
+      Análise de Riscos do Projeto
+    </h2>
+    <button 
+      (click)="loadAnalysis(false)" 
+      [disabled]="loading"
+      class="refresh-button"
+      title="Atualizar análise">
+      <i class="icon-reload"></i>
+      Atualizar
+    </button>
+  </div>
+
+  <!-- Loading Indicator -->
+  <div #loadingIndicator data-indicator-name="risk-analysis" class="loading-indicator--location"></div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading && !result" class="loading-state">
+    <div class="spinner"></div>
+    <p>Analisando riscos do projeto...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-state">
+    <div class="error-icon">⚠️</div>
+    <p class="error-message">{{ error }}</p>
+    <button (click)="retry()" class="retry-button">
+      <i class="icon-reload"></i>
+      Tentar Novamente
+    </button>
+  </div>
+
+  <!-- Results -->
+  <div *ngIf="result && !loading" class="analysis-content">
+    <!-- Risk Score Card -->
+    <div class="risk-score-card" [ngClass]="getRiskStatusClass()">
+      <div class="score-header">
+        <span class="score-label">Nível de Risco</span>
+        <span class="score-value">{{ (result.risk_score * 100).toFixed(0) }}%</span>
+      </div>
+      <div class="risk-level-badge" [ngClass]="'badge-' + result.risk_level">
+        {{ result.risk_level === 'high' ? 'Alto' : result.risk_level === 'medium' ? 'Médio' : 'Baixo' }}
+      </div>
+      <div class="risk-bar">
+        <div class="risk-bar-fill" [style.width.%]="result.risk_score * 100"></div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="analysis-section">
+      <h3>Resumo</h3>
+      <p class="summary-text">{{ result.summary }}</p>
+    </div>
+
+    <!-- Key Risks -->
+    <div class="analysis-section" *ngIf="result.key_risks && result.key_risks.length > 0">
+      <h3>Principais Riscos Identificados</h3>
+      <ul class="risks-list">
+        <li *ngFor="let risk of result.key_risks" class="risk-item">
+          <i class="icon-warning"></i>
+          {{ risk }}
+        </li>
+      </ul>
+</div>
+
+    <!-- Recommendations -->
+    <div class="analysis-section" *ngIf="result.recommendations && result.recommendations.length > 0">
+      <h3>Recomendações</h3>
+      <ul class="recommendations-list">
+        <li *ngFor="let rec of result.recommendations" class="recommendation-item">
+          <i class="icon-checkmark"></i>
+          {{ rec }}
+        </li>
+      </ul>
+</div>
+
+    <!-- Mitigation Strategies -->
+    <div class="analysis-section" *ngIf="result.mitigation_strategies && result.mitigation_strategies.length > 0">
+      <h3>Estratégias de Mitigação</h3>
+      <ul class="mitigation-list">
+        <li *ngFor="let strategy of result.mitigation_strategies" class="mitigation-item">
+          <i class="icon-tools"></i>
+          {{ strategy }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

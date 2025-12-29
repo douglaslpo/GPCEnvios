@@ -1,0 +1,250 @@
+.task-suggestions-container
+  padding: 2rem
+  background: white
+  border-radius: 8px
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1)
+
+  .task-suggestions-header
+    display: flex
+    justify-content: space-between
+    align-items: center
+    margin-bottom: 2rem
+    padding-bottom: 1rem
+    border-bottom: 2px solid #eee
+
+  h2
+    color: #333
+    margin: 0
+    display: flex
+    align-items: center
+    gap: 0.5rem
+    font-size: 1.5rem
+
+    i
+      color: #3498db
+
+    .refresh-button
+      padding: 0.5rem 1rem
+      border: 1px solid #ddd
+      background: white
+      border-radius: 4px
+      cursor: pointer
+      display: flex
+      align-items: center
+      gap: 0.5rem
+      transition: all 0.3s
+
+      &:hover:not(:disabled)
+        background: #f5f5f5
+        border-color: #3498db
+
+      &:disabled
+        opacity: 0.5
+        cursor: not-allowed
+
+  .loading-state
+    text-align: center
+    padding: 3rem
+    
+    .spinner
+      font-size: 2rem
+      color: #3498db
+      animation: spin 1s linear infinite
+      margin-bottom: 1rem
+
+  .error-state
+    text-align: center
+    padding: 2rem
+    background: #fdeaea
+    border-radius: 4px
+    border: 1px solid #e74c3c
+
+    .error-icon
+      font-size: 3rem
+      margin-bottom: 1rem
+
+    .error-message
+      color: #e74c3c
+      margin-bottom: 1rem
+      font-weight: 500
+
+    .retry-button
+      padding: 0.75rem 1.5rem
+      background: #e74c3c
+      color: white
+      border: none
+      border-radius: 4px
+      cursor: pointer
+      display: inline-flex
+      align-items: center
+      gap: 0.5rem
+      transition: background 0.3s
+
+      &:hover
+        background: #c0392b
+
+  .summary-section
+    margin-bottom: 2rem
+
+    .summary-card
+      background: #e3f2fd
+      border-left: 4px solid #2196f3
+      padding: 1rem 1.5rem
+      border-radius: 4px
+      display: flex
+      align-items: start
+      gap: 1rem
+
+      i
+        color: #2196f3
+        margin-top: 0.25rem
+        flex-shrink: 0
+
+      p
+        margin: 0
+        color: #555
+        line-height: 1.6
+
+  .suggestions-list
+    display: grid
+    gap: 1.5rem
+
+  .suggestion-card
+    padding: 1.5rem
+    border-radius: 8px
+    border: 1px solid #eee
+    background: white
+    transition: all 0.3s
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1)
+
+    &:hover
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15)
+      transform: translateY(-2px)
+
+    &.priority-high
+      border-left: 4px solid #e74c3c
+    &.priority-normal
+      border-left: 4px solid #3498db
+    &.priority-low
+      border-left: 4px solid #95a5a6
+
+    .suggestion-header
+      display: flex
+      justify-content: space-between
+      align-items: flex-start
+      margin-bottom: 1rem
+      gap: 1rem
+
+      h3
+        margin: 0
+        color: #2c3e50
+        font-size: 1.2rem
+        font-weight: 600
+        flex: 1
+
+    .priority-badge
+      padding: 0.5rem 1rem
+      border-radius: 20px
+      font-size: 0.85rem
+      font-weight: bold
+      white-space: nowrap
+
+      &.badge-high
+        background: #f8d7da
+        color: #721c24
+
+      &.badge-normal
+        background: #d1ecf1
+        color: #0c5460
+
+      &.badge-low
+        background: #e2e3e5
+        color: #383d41
+
+    .suggestion-description
+      color: #666
+      margin-bottom: 1rem
+      line-height: 1.6
+
+    .suggestion-details
+      display: flex
+      flex-direction: column
+      gap: 0.75rem
+      margin-bottom: 1.5rem
+      padding: 1rem
+      background: #f8f9fa
+      border-radius: 4px
+
+      .estimated-hours,
+      .reason
+        display: flex
+        align-items: center
+        gap: 0.5rem
+        font-size: 0.9rem
+        color: #555
+
+        i
+          color: #3498db
+          flex-shrink: 0
+
+    .suggestion-actions
+      display: flex
+      justify-content: flex-end
+
+    .create-button
+      padding: 0.75rem 1.5rem
+      color: white
+      border: none
+      border-radius: 4px
+      cursor: pointer
+      font-weight: 500
+      display: inline-flex
+      align-items: center
+      gap: 0.5rem
+      transition: all 0.3s
+
+      &:hover:not(:disabled)
+        transform: translateY(-1px)
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2)
+
+      &:disabled
+        opacity: 0.6
+        cursor: not-allowed
+
+      &.btn-high
+        background: #e74c3c
+
+        &:hover:not(:disabled)
+          background: #c0392b
+
+      &.btn-normal
+        background: #3498db
+
+        &:hover:not(:disabled)
+          background: #2980b9
+
+      &.btn-low
+        background: #95a5a6
+
+        &:hover:not(:disabled)
+          background: #7f8c8d
+
+  .empty-state
+    text-align: center
+    padding: 3rem
+    color: #999
+
+    i
+      font-size: 3rem
+      margin-bottom: 1rem
+      color: #ddd
+
+    p
+      font-size: 1.1rem
+
+@keyframes spin
+  from
+    transform: rotate(0deg)
+  to
+    transform: rotate(360deg)
+

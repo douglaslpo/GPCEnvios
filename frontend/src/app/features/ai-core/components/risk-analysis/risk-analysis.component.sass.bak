@@ -1,0 +1,32 @@
+.ai-risk-card
+  border: 1px solid #e0e0e0
+  border-radius: 8px
+  padding: 16px
+  margin-top: 16px
+  background-color: #fff
+
+  &.risk-high
+    border-left: 5px solid #d32f2f
+
+  &.risk-medium
+    border-left: 5px solid #fbc02d
+
+  &.risk-low
+    border-left: 5px solid #388e3c
+
+  h3
+    margin-top: 0
+    display: flex
+    align-items: center
+    gap: 8px
+
+  .ai-badge
+    background: linear-gradient(135deg, #6366f1, #8b5cf6)
+    color: white
+    padding: 2px 8px
+    border-radius: 12px
+    font-size: 0.8em
+    font-weight: bold
+
+  ul
+    padding-left: 20px

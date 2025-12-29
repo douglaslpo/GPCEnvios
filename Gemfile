@@ -28,7 +28,7 @@
 
 source 'https://rubygems.org'
 
-ruby '~> 2.7.4'
+ruby '~> 3.1.2'
 
 gem 'actionpack-xml_parser', '~> 2.0.0'
 gem 'activemodel-serializers-xml', '~> 1.0.1'
@@ -97,6 +97,7 @@ gem 'svg-graph', '~> 2.2.0'
 
 gem 'date_validator', '~> 0.12.0'
 gem 'email_validator', '~> 2.2.3'
+gem 'net-smtp', require: false
 gem 'json_schemer', '~> 0.2.18'
 gem 'ruby-duration', '~> 3.2.0'
 
@@ -269,10 +270,10 @@ group :development, :test do
   gem 'factory_bot_rails', '~> 6.2.0'
 
   # Tracing and profiling gems
-  gem 'flamegraph', require: false
-  gem 'rack-mini-profiler', require: false
-  gem 'ruby-prof', require: false
-  gem 'stackprof', require: false
+
+
+
+
 
   gem 'pry-byebug', '~> 3.9.0', platforms: [:mri]
   gem 'pry-rails', '~> 0.3.6'

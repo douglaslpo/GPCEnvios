@@ -1,0 +1,102 @@
+<div class="progress-analysis-container">
+  <div class="progress-analysis-header">
+  <h2>
+    <i class="icon-progress"></i>
+    Análise de Progresso do Projeto
+  </h2>
+    <button 
+      (click)="loadAnalysis(false)" 
+      [disabled]="loading"
+      class="refresh-button"
+      title="Atualizar análise">
+      <i class="icon-reload"></i>
+      Atualizar
+    </button>
+  </div>
+
+  <!-- Loading Indicator -->
+  <div #loadingIndicator data-indicator-name="progress-analysis" class="loading-indicator--location"></div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading && !result" class="loading-state">
+    <div class="spinner"></div>
+    <p>Analisando progresso do projeto...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-state">
+    <div class="error-icon">⚠️</div>
+    <p class="error-message">{{ error }}</p>
+    <button (click)="retry()" class="retry-button">
+      <i class="icon-reload"></i>
+      Tentar Novamente
+    </button>
+  </div>
+
+  <!-- Results -->
+  <div *ngIf="result && !loading" class="analysis-content">
+    <!-- Progress Score Card -->
+    <div class="progress-score-card" [ngClass]="'status-' + result.status">
+      <div class="score-header">
+      <div class="score-info">
+        <span class="score-label">Progresso do Projeto</span>
+          <span class="score-value">{{ (result.progress_score * 100).toFixed(0) }}%</span>
+        </div>
+        <div class="status-badge" [ngClass]="'badge-' + result.status">
+          {{ getStatusLabel(result.status) }}
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-bar-fill" [style.width.%]="result.progress_score * 100"></div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="analysis-section">
+      <h3>Resumo</h3>
+      <p class="summary-text">{{ result.summary }}</p>
+    </div>
+
+    <!-- Milestones -->
+    <div class="analysis-section" *ngIf="result.milestones && result.milestones.length > 0">
+      <h3>Marcos do Projeto</h3>
+      <ul class="milestones-list">
+        <li *ngFor="let milestone of result.milestones" [ngClass]="'milestone-' + milestone.status">
+          <div class="milestone-info">
+          <span class="milestone-name">{{ milestone.name }}</span>
+            <span class="milestone-status" [ngClass]="'status-' + milestone.status">
+              {{ getMilestoneStatusLabel(milestone.status) }}
+          </span>
+          </div>
+          <span class="milestone-date" *ngIf="milestone.completion_date">
+            <i class="icon-calendar"></i>
+            {{ milestone.completion_date | date:'short' }}
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Bottlenecks -->
+    <div class="analysis-section" *ngIf="result.bottlenecks && result.bottlenecks.length > 0">
+      <h3>Gargalos Identificados</h3>
+      <ul class="bottlenecks-list">
+        <li *ngFor="let bottleneck of result.bottlenecks" class="bottleneck-item">
+          <i class="icon-warning"></i>
+          {{ bottleneck }}
+        </li>
+      </ul>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="analysis-section" *ngIf="result.recommendations && result.recommendations.length > 0">
+      <h3>Recomendações</h3>
+      <ul class="recommendations-list">
+        <li *ngFor="let rec of result.recommendations" class="recommendation-item">
+          <i class="icon-checkmark"></i>
+          {{ rec }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
